@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Pagi!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #FFDEE9, #B5FFFC, #C1FFD7, #FFD1FF);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #FF6F61;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.1);
+      animation: floatColor 4s ease-in-out infinite;
+    }
+
+    @keyframes floatColor {
+      0%, 100% { transform: scale(1); color: #FF6F61; }
+      50% { transform: scale(1.1); color: #FFB347; }
+    }
+
+    /* Awan bergerak */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: moveClouds linear infinite;
+    }
+
+    .cloud1 {
+      width: 80px; height: 50px; top: 10%; left: -100px; animation-duration: 60s;
+    }
+
+    .cloud2 {
+      width: 120px; height: 70px; top: 30%; left: -150px; animation-duration: 90s;
+    }
+
+    @keyframes moveClouds {
+      0% {transform: translateX(0);}
+      100% {transform: translateX(120vw);}
+    }
+
+    button {
+      margin-top: 40px;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      color: white;
+      background: #FF6F61;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <h1 id="greeting">Selamat Pagi!</h1>
+  <button onclick="changeGreeting()">Ubah Greeting</button>
+
+  <script>
+    const greetings = [
+      "Selamat Pagi, Semangat Ya!",
+      "Hai! Semoga Harimu Cerah!",
+      "Selamat Pagi, Jangan Lupa Senyum!",
+      "Pagi yang Indah untukmu!"
+    ];
+
+    const colors = ["#FF6F61", "#FFB347", "#FFD93B", "#61FFB3", "#61D4FF"];
+
+    function changeGreeting() {
+      const index = Math.floor(Math.random() * greetings.length);
+      document.getElementById('greeting').innerText = greetings[index];
+
+      const colorIndex = Math.floor(Math.random() * colors.length);
+      document.getElementById('greeting').style.color = colors[colorIndex];
+    }
+  </script>
+</body>
+</html>
